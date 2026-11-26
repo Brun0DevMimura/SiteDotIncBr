@@ -1,324 +1,135 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="scroll-smooth">
-
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <!-- SEO e Otimizações -->
-    <title>Cartão Digital Interativo | Bruno Mimura - DotIncBR</title>
-    <meta name="description" content="Acesse o cartão digital e contatos de Bruno Yukio Mimura, fundador e desenvolvedor de software na DotIncBR. Fale diretamente no WhatsApp.">
-    <meta name="keywords" content="bruno mimura contato, whatsapp bruno mimura, cartao digital dotincbr, ribeirão pires desenvolvedor">
-    
-    <!-- Meta Tags Open Graph -->
-    <meta property="og:title" content="Cartão Digital | Bruno Mimura - DotIncBR">
-    <meta property="og:description" content="Entre em contato diretamente com nosso desenvolvedor e tire suas dúvidas sobre projetos web e sistemas.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://dotinc.com.br/contato">
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        outfit: ['Outfit', 'sans-serif'],
-                    },
-                    colors: {
-                        techDark: '#071739',      /* Deep Tech Navy */
-                        techCard: '#A4B5C4',      /* Muted Steel */
-                        techBlue: '#E3C39D',      /* Cyber Gold */
-                        techCyan: '#CDD5DB',      /* Cool Gray */
-                        techGreen: '#FFFFFF',     /* White */
-                    },
-                    boxShadow: {
-                        'neon-cyan': '0 0 20px rgba(6, 182, 212, 0.25)',
-                        'neon-blue': '0 0 20px rgba(37, 99, 235, 0.25)',
-                        'neon-green': '0 0 20px rgba(16, 185, 129, 0.3)',
-                    }
-                }
-            }
-        }
-    </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="theme-color" content="#08090C" />
+  <meta name="color-scheme" content="dark" />
 
-    <!-- FontAwesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <style>
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #030712;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #1e293b;
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #06b6d4;
-        }
+  <title>Cartão Digital Interativo | Bruno Mimura — DotIncBR</title>
+  <meta name="description" content="Acesse o cartão digital e contatos de Bruno Yukio Mimura, fundador e desenvolvedor de software na DotIncBR. Fale diretamente no WhatsApp." />
+  <meta name="keywords" content="bruno mimura contato, whatsapp bruno mimura, cartao digital dotincbr, ribeirão pires desenvolvedor" />
 
-        .glow-border {
-            position: relative;
-            background: linear-gradient(#0b0f19, #0b0f19) padding-box,
-                        linear-gradient(135deg, rgba(37, 99, 235, 0.25), rgba(6, 182, 212, 0.25)) border-box;
-            border: 1px solid transparent;
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .glow-border:hover {
-            background: linear-gradient(#0c1322, #0c1322) padding-box,
-                        linear-gradient(135deg, #2563eb, #06b6d4) border-box;
-            box-shadow: 0 15px 35px -10px rgba(6, 182, 212, 0.3);
-            transform: translateY(-4px);
-        }
+  <meta property="og:title" content="Cartão Digital | Bruno Mimura — DotIncBR" />
+  <meta property="og:description" content="Entre em contato diretamente com nosso desenvolvedor e tire suas dúvidas sobre projetos web e sistemas." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://dotincbr.com.br/contato.html" />
 
-        /* Efeito de rotação 3D suave */
-        .card-3d-wrap {
-            perspective: 1000px;
-        }
-        .card-3d {
-            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-            transform-style: preserve-3d;
-        }
-        
-        @keyframes pulseGlow {
-            0%, 100% {
-                box-shadow: 0 0 15px rgba(16, 185, 129, 0.4);
-            }
-            50% {
-                box-shadow: 0 0 30px rgba(16, 185, 129, 0.7);
-            }
-        }
-        .cta-whatsapp-pulse {
-            animation: pulseGlow 2.5s infinite;
-        }
-    </style>
-    <!-- GSAP (GreenSock) CDN -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="./styles.css" />
 </head>
+<body class="card-page-shell">
+  <header class="card-topbar">
+    <a href="./index.html" class="back-link">
+      <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+      <span>Voltar para Home</span>
+    </a>
+    <a href="./index.html" class="brand" aria-label="DotIncBR — Início">
+      DOT<span class="brand-dot" aria-hidden="true">&bull;</span>INC<span class="brand-tag">BR</span>
+    </a>
+  </header>
 
-<body class="bg-techDark text-slate-200 font-sans antialiased overflow-x-hidden selection:bg-techCyan/30 selection:text-white flex flex-col min-h-screen">
+  <main class="card-main">
+    <section class="vcard" aria-label="Cartão técnico de Bruno Yukio Mimura">
+      <div class="vcard-avatar">
+        <img src="./img/BrunoPerfil.jpg" alt="Bruno Yukio Mimura" width="92" height="92" />
+      </div>
 
-    <!-- Preloader Dark Tech Modern -->
-    <div id="preloader" class="fixed inset-0 z-[9999] bg-techDark flex flex-col items-center justify-center pointer-events-auto transition-all duration-700">
-        <div class="flex flex-col items-center gap-6">
-            <span class="font-outfit text-3xl font-bold tracking-tight text-white select-none">
-                DOT<span class="text-techCyan animate-pulse">•</span>INC<span class="text-xs bg-techBlue/25 border border-techBlue/50 text-techCyan px-1.5 py-0.5 rounded font-mono font-medium ml-1">BR</span>
+      <h1>Bruno Yukio Mimura</h1>
+      <p class="vcard-role">Desenvolvedor .NET &amp; Automação</p>
+
+      <div class="vcard-skills" aria-label="Competências técnicas">
+        <span class="stack-tag">Sites</span>
+        <span class="stack-tag">Landing Pages</span>
+        <span class="stack-tag">APIs</span>
+        <span class="stack-tag">Sistemas .NET</span>
+        <span class="stack-tag">C#</span>
+        <span class="stack-tag">ASP.NET</span>
+        <span class="stack-tag">Blazor WASM</span>
+        <span class="stack-tag">SQL Server</span>
+        <span class="stack-tag">Azure Cloud</span>
+        <span class="stack-tag">n8n</span>
+      </div>
+
+      <div class="vcard-links">
+        <a
+          href="https://wa.me/5511970797269?text=Ol%C3%A1%20Bruno,%20gostaria%20de%20conversar%20sobre%20um%20projeto%20de%20software%20com%20a%20DotInc."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="vcard-item is-primary"
+        >
+          <div class="vcard-item-left">
+            <span class="vcard-icon" aria-hidden="true"><i class="fa-brands fa-whatsapp"></i></span>
+            <span class="vcard-label-group">
+              <span class="vcard-kicker">Atendimento Direto</span>
+              <span class="vcard-value">Conversar pelo WhatsApp</span>
             </span>
-            <div class="w-48 h-1 bg-slate-900 rounded-full overflow-hidden border border-slate-800/40 relative shadow-inner">
-                <div id="preloader-bar" class="h-full w-0 bg-gradient-to-r from-techCyan via-techBlue to-indigo-500 rounded-full shadow-neon-cyan transition-all duration-300"></div>
-            </div>
-            <span class="text-[10px] font-mono text-slate-500 tracking-widest uppercase" id="preloader-status">INICIALIZANDO SISTEMA...</span>
-        </div>
-    </div>
+          </div>
+          <i class="fa-solid fa-chevron-right vcard-chevron" aria-hidden="true"></i>
+        </a>
 
-    <!-- Navegação Imersiva (Voltar simplificado) -->
-    <header class="fixed top-0 left-0 w-full z-50 bg-techDark/75 backdrop-blur-md border-b border-slate-800/40 transition duration-300">
-        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-            <a href="./index.html" class="font-outfit text-sm font-semibold tracking-tight text-slate-400 hover:text-white flex items-center gap-2 transition">
-                <i class="fa-solid fa-arrow-left text-techCyan text-xs"></i> Voltar para Home
-            </a>
-            
-            <a href="./index.html" class="font-outfit text-xl font-bold tracking-tight text-white flex items-center gap-1 hover:opacity-90 transition">
-                DOT<span class="text-techCyan animate-pulse">•</span>INC<span class="text-xs bg-techBlue/25 border border-techBlue/50 text-techCyan px-1.5 py-0.5 rounded font-mono font-medium ml-1">BR</span>
-            </a>
-        </div>
-    </header>
+        <a href="./index.html?openSdr=true" class="vcard-item is-accent">
+          <div class="vcard-item-left">
+            <span class="vcard-icon" aria-hidden="true"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+            <span class="vcard-label-group">
+              <span class="vcard-kicker">Diagnóstico B2B</span>
+              <span class="vcard-value">Começar Diagnóstico Gratuito</span>
+            </span>
+          </div>
+          <i class="fa-solid fa-chevron-right vcard-chevron" aria-hidden="true"></i>
+        </a>
 
-    <!-- Conteúdo Centralizado do Cartão Virtual -->
-    <main class="flex-grow flex items-center justify-center pt-28 pb-16 px-6 relative overflow-hidden">
-        <!-- Glows de fundo ambientais -->
-        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[350px] h-[350px] bg-techBlue/10 rounded-full blur-[100px] pointer-events-none"></div>
-        <div class="absolute top-1/3 left-1/3 w-[250px] h-[250px] bg-techCyan/5 rounded-full blur-[80px] pointer-events-none"></div>
+        <a href="tel:+5511970797269" class="vcard-item">
+          <div class="vcard-item-left">
+            <span class="vcard-icon" aria-hidden="true"><i class="fa-solid fa-phone"></i></span>
+            <span class="vcard-label-group">
+              <span class="vcard-kicker">Telefone</span>
+              <span class="vcard-value">+55 (11) 97079-7269</span>
+            </span>
+          </div>
+          <i class="fa-solid fa-chevron-right vcard-chevron" aria-hidden="true"></i>
+        </a>
 
-        <div class="max-w-md w-full relative z-10 card-3d-wrap">
-            
-            <!-- Cartão Físico Digital -->
-            <div class="card-3d glow-border rounded-3xl p-8 backdrop-blur bg-slate-950/90 shadow-2xl relative overflow-hidden flex flex-col items-center text-center">
-                <!-- Efeito metálico reflexivo sutil -->
-                <div class="absolute -top-[50%] -left-[50%] w-[200%] h-[200%] bg-[linear-gradient(45deg,transparent,rgba(6,182,212,0.05),transparent)] rotate-45 pointer-events-none"></div>
+        <button type="button" id="copy-email-btn" class="vcard-item">
+          <div class="vcard-item-left">
+            <span class="vcard-icon" aria-hidden="true"><i class="fa-solid fa-envelope"></i></span>
+            <span class="vcard-label-group">
+              <span class="vcard-kicker">E-mail (clique para copiar)</span>
+              <span id="email-text" class="vcard-value">dot.inc.care@gmail.com</span>
+            </span>
+          </div>
+          <i class="fa-regular fa-copy vcard-chevron" id="copy-icon" aria-hidden="true"></i>
+        </button>
 
-                <!-- Avatar Redondo com Borda Glow -->
-                <div class="w-24 h-24 rounded-full overflow-hidden border-2 border-techCyan bg-slate-800 shadow-neon-cyan mb-6 relative">
-                    <img src="./img/BrunoPerfil.jpg" alt="Bruno Yukio Mimura" class="w-full h-full object-cover">
-                </div>
+        <a href="https://www.dotincbr.com.br" target="_blank" rel="noopener noreferrer" class="vcard-item">
+          <div class="vcard-item-left">
+            <span class="vcard-icon" aria-hidden="true"><i class="fa-solid fa-globe"></i></span>
+            <span class="vcard-label-group">
+              <span class="vcard-kicker">Website</span>
+              <span class="vcard-value">www.dotincbr.com.br</span>
+            </span>
+          </div>
+          <i class="fa-solid fa-chevron-right vcard-chevron" aria-hidden="true"></i>
+        </a>
+      </div>
 
-                <!-- Nome e Cargo -->
-                <h1 class="font-outfit text-2xl font-bold text-white mb-1.5">Bruno Yukio Mimura</h1>
-                <p class="text-xs text-techCyan font-mono font-semibold tracking-widest uppercase mb-6">Desenvolvedor .NET</p>
+      <div class="vcard-note">
+        <h2>Instruções</h2>
+        <ol>
+          <li>Clique no botão do WhatsApp acima para falar direto comigo.</li>
+          <li>Ou inicie o diagnóstico gratuito em 1 minuto para mapearmos sua operação.</li>
+        </ol>
+      </div>
+    </section>
+  </main>
 
-                <!-- Competências Técnicas / Tags no Cartão -->
-                <div class="flex flex-wrap items-center justify-center gap-1.5 mb-8 max-w-[340px]">
-                    <span class="bg-slate-950 text-slate-400 text-[9px] font-mono font-medium px-2 py-0.5 rounded border border-slate-900">SITES</span>
-                    <span class="bg-slate-950 text-slate-400 text-[9px] font-mono font-medium px-2 py-0.5 rounded border border-slate-900">LANDING PAGES</span>
-                    <span class="bg-slate-950 text-slate-400 text-[9px] font-mono font-medium px-2 py-0.5 rounded border border-slate-900">APIS</span>
-                    <span class="bg-slate-950 text-slate-400 text-[9px] font-mono font-medium px-2 py-0.5 rounded border border-slate-900">SISTEMAS .NET</span>
-                    <span class="bg-slate-950 text-slate-400 text-[9px] font-mono font-medium px-2 py-0.5 rounded border border-slate-900">C#</span>
-                    <span class="bg-slate-950 text-slate-400 text-[9px] font-mono font-medium px-2 py-0.5 rounded border border-slate-900">ASP.NET</span>
-                    <span class="bg-slate-950 text-slate-400 text-[9px] font-mono font-medium px-2 py-0.5 rounded border border-slate-900">BLAZOR WASM</span>
-                    <span class="bg-slate-950 text-slate-400 text-[9px] font-mono font-medium px-2 py-0.5 rounded border border-slate-900">SQL SERVER</span>
-                    <span class="bg-slate-950 text-slate-400 text-[9px] font-mono font-medium px-2 py-0.5 rounded border border-slate-900">AZURE CLOUD</span>
-                    <span class="bg-slate-950 text-slate-400 text-[9px] font-mono font-medium px-2 py-0.5 rounded border border-slate-900">DDD</span>
-                    <span class="bg-slate-950 text-slate-400 text-[9px] font-mono font-medium px-2 py-0.5 rounded border border-slate-900">AGILE</span>
-                </div>
+  <footer class="card-footer-mini">
+    &copy; 2026 DotIncBR &middot; Bruno Yukio Mimura &middot; Ribeirão Pires, ABC Paulista, Brasil
+  </footer>
 
-                <!-- Lista de Contatos com ícones e links diretos -->
-                <div class="w-full space-y-3 mb-8 text-left max-w-[320px]">
-                    <a href="tel:+5511970797269" class="flex items-center gap-3 p-3 bg-slate-950/60 hover:bg-slate-950 border border-slate-900 hover:border-slate-800 rounded-xl text-slate-300 hover:text-white transition text-xs">
-                        <i class="fa-solid fa-phone text-techCyan text-sm"></i>
-                        <span>+55 (11) 97079-7269</span>
-                    </a>
-                    <div id="copy-email-btn" class="flex items-center gap-3 p-3 bg-slate-950/60 hover:bg-slate-950 border border-slate-900 hover:border-slate-800 rounded-xl text-slate-300 hover:text-white transition text-xs cursor-pointer select-none">
-                        <i class="fa-solid fa-envelope text-techCyan text-sm"></i>
-                        <span id="email-text" class="flex-grow">dot.inc.care@gmail.com</span>
-                        <i class="fa-regular fa-copy text-slate-500 hover:text-white transition text-sm" id="copy-icon"></i>
-                    </div>
-                    <a href="https://www.dotincbr.com.br" target="_blank" class="flex items-center gap-3 p-3 bg-slate-950/60 hover:bg-slate-950 border border-slate-900 hover:border-slate-800 rounded-xl text-slate-300 hover:text-white transition text-xs">
-                        <i class="fa-solid fa-globe text-techCyan text-sm"></i>
-                        <span>www.dotincbr.com.br</span>
-                    </a>
-                </div>
-
-                <!-- Botão de Ação Principal (WhatsApp) -->
-                <a href="https://wa.me/5511970797269?text=Ol%C3%A1%20Bruno,%20gostaria%20de%20conversar%20sobre%20um%20projeto%20de%20software%20com%20a%20DotInc." target="_blank" class="w-full bg-emerald-500 hover:bg-white hover:text-techBlue text-white font-medium py-4 px-8 rounded-xl transition duration-300 flex items-center justify-center gap-2 text-lg max-w-[320px]">
-                    <i class="fa-brands fa-whatsapp text-lg"></i> Conversar pelo WhatsApp
-                </a>
-
-                <!-- Diagnóstico B2B Gratuito -->
-                <a href="./index.html?openSdr=true" class="w-full mt-3 bg-gradient-to-r from-techBlue/90 via-indigo-600 to-techDark border border-techBlue/30 hover:border-techBlue text-white font-medium py-4 px-8 rounded-xl transition duration-300 flex items-center justify-center gap-2 text-lg max-w-[320px] shadow-md hover:scale-[1.02]">
-                    <i class="fa-solid fa-wand-magic-sparkles text-lg animate-pulse"></i> Começar Diagnóstico Gratuito
-                </a>
-
-                <!-- Divisor e Instruções Curtas -->
-                <div class="w-full border-t border-slate-800/40 mt-8 pt-6 text-left max-w-[320px]">
-                    <h3 class="text-white font-outfit text-xs font-bold uppercase tracking-wider mb-2 flex items-center gap-1">
-                        <i class="fa-solid fa-info-circle text-techCyan"></i> Instruções
-                    </h3>
-                    <ol class="list-decimal list-inside text-[11px] text-slate-400 space-y-1">
-                        <li>Clique no botão verde acima para falar direto comigo.</li>
-                        <li>Ficarei extremamente feliz em tirar seu projeto do papel.</li>
-                    </ol>
-                </div>
-
-            </div>
-
-        </div>
-    </main>
-
-    <!-- Rodapé Minimalista -->
-    <footer class="py-6 text-center text-[10px] text-slate-600 border-t border-slate-900/60 bg-techDark">
-        <p>&copy; 2026 DotIncBR. Bruno Yukio Mimura. Ribeirão Pires, ABC Paulista, Brasil.</p>
-    </footer>
-
-    <!-- Scripts de Interações Dinâmicas -->
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            
-            // Lógica de copiar e-mail ao clicar
-            const emailBtn = document.getElementById('copy-email-btn');
-            const emailText = document.getElementById('email-text');
-            const copyIcon = document.getElementById('copy-icon');
-
-            emailBtn.addEventListener('click', () => {
-                const textToCopy = emailText.textContent;
-                
-                // Usar Clipboard API
-                navigator.clipboard.writeText(textToCopy).then(() => {
-                    // Feedback visual temporário
-                    const originalText = emailText.textContent;
-                    emailText.textContent = "E-mail Copiado!";
-                    emailText.classList.add('text-techGreen', 'font-semibold');
-                    copyIcon.className = "fa-solid fa-check text-techGreen text-sm";
-                    
-                    setTimeout(() => {
-                        emailText.textContent = originalText;
-                        emailText.classList.remove('text-techGreen', 'font-semibold');
-                        copyIcon.className = "fa-regular fa-copy text-slate-500 hover:text-white transition text-sm";
-                    }, 2000);
-                }).catch(err => {
-                    console.error('Falha ao copiar: ', err);
-                });
-            });
-
-            // Efeito Hover 3D Dinâmico no Desktop
-            const cardWrap = document.querySelector('.card-3d-wrap');
-            const card = document.querySelector('.card-3d');
-
-            if (window.innerWidth > 768) {
-                cardWrap.addEventListener('mousemove', (e) => {
-                    const rect = cardWrap.getBoundingClientRect();
-                    const x = e.clientX - rect.left - (rect.width / 2);
-                    const y = e.clientY - rect.top - (rect.height / 2);
-                    
-                    // Rotacionar proporcionalmente
-                    const rotateX = -y / 15;
-                    const rotateY = x / 15;
-                    
-                    card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-                });
-
-                cardWrap.addEventListener('mouseleave', () => {
-                    card.style.transform = 'rotateX(0deg) rotateY(0deg)';
-                });
-            }
-
-            // Lógica do Preloader B2B
-            const preloader = document.getElementById('preloader');
-            const preloaderBar = document.getElementById('preloader-bar');
-            const preloaderStatus = document.getElementById('preloader-status');
-
-            let progress = 0;
-            const progressInterval = setInterval(() => {
-                if (progress < 85) {
-                    progress += Math.random() * 15;
-                    if (progress > 85) progress = 85;
-                    preloaderBar.style.width = `${progress}%`;
-                    if (progress > 40 && progress < 70) {
-                        preloaderStatus.textContent = "CARREGANDO MÓDULOS...";
-                    } else if (progress >= 70) {
-                        preloaderStatus.textContent = "CONECTANDO APIS...";
-                    }
-                }
-            }, 100);
-
-            const finishLoading = () => {
-                clearInterval(progressInterval);
-                preloaderBar.style.width = '100%';
-                preloaderStatus.textContent = "SISTEMA PRONTO";
-                
-                setTimeout(() => {
-                    gsap.to(preloader, {
-                        opacity: 0,
-                        y: -40,
-                        duration: 0.6,
-                        ease: "power2.inOut",
-                        onComplete: () => {
-                            preloader.style.display = 'none';
-                            preloader.style.pointerEvents = 'none';
-                        }
-                    });
-                }, 300);
-            };
-
-            window.addEventListener('load', finishLoading);
-
-            // Fallback de segurança (2.5s)
-            setTimeout(() => {
-                if (preloader && preloader.style.display !== 'none') {
-                    finishLoading();
-                }
-            }, 2500);
-
-        });
-    </script>
+  <script src="./pages.js" defer></script>
 </body>
-
 </html>

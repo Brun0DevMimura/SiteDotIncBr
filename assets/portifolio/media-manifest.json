@@ -1,0 +1,15 @@
+﻿{
+    "mode":  "frames",
+    "poster":  "./assets/portifolio/poster.webp",
+    "bgColor":  "#191A17",
+    "desktop":  {
+                    "pad":  4,
+                    "pathPattern":  "./assets/portifolio/frames/desktop/frame_{index}.webp",
+                    "count":  207
+                },
+    "mobile":  {
+                   "pad":  4,
+                   "pathPattern":  "./assets/portifolio/frames/mobile/frame_{index}.webp",
+                   "count":  148
+               }
+}

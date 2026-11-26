@@ -1,674 +1,364 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="scroll-smooth">
-
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <!-- SEO e Otimizações -->
-    <title>Nossa Jornada | DotIncBR - Arquiteto de Software Bruno Mimura</title>
-    <meta name="description" content="Conheça a história da DotIncBR e do desenvolvedor de software Bruno Yukio Mimura. Trajetória dedicada a criar soluções de alta performance sob medida em .NET e web.">
-    <meta name="keywords" content="bruno yukio mimura, dotincbr, sobre a dotinc, desenvolvedor net, ribeirão pires, grande abc, alto tietê, programador c#">
-    
-    <!-- Meta Tags Open Graph -->
-    <meta property="og:title" content="Nossa Jornada | DotIncBR">
-    <meta property="og:description" content="Conheça nossa trajetória técnica, habilidades profissionais e o compromisso da DotIncBR com a engenharia de software de elite.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://dotinc.com.br/sobre">
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        outfit: ['Outfit', 'sans-serif'],
-                    },
-                    colors: {
-                        techDark: '#071739',      /* Deep Tech Navy */
-                        techCard: '#A4B5C4',      /* Muted Steel */
-                        techBlue: '#E3C39D',      /* Cyber Gold */
-                        techCyan: '#CDD5DB',      /* Cool Gray */
-                        techGreen: '#FFFFFF',     /* White */
-                    },
-                    boxShadow: {
-                        'neon-cyan': '0 0 20px rgba(6, 182, 212, 0.25)',
-                        'neon-blue': '0 0 20px rgba(37, 99, 235, 0.25)',
-                        'neon-green': '0 0 20px rgba(16, 185, 129, 0.3)',
-                    }
-                }
-            }
-        }
-    </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="theme-color" content="#08090C" />
+  <meta name="color-scheme" content="dark" />
 
-    <!-- FontAwesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <style>
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #030712;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #1e293b;
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #06b6d4;
-        }
+  <title>Nossa Jornada | DotIncBR — Arquiteto de Software Bruno Mimura</title>
+  <meta name="description" content="Conheça a história da DotIncBR e do desenvolvedor de software Bruno Yukio Mimura. Trajetória dedicada a criar soluções de alta performance sob medida em .NET e web." />
+  <meta name="keywords" content="bruno yukio mimura, dotincbr, sobre a dotinc, desenvolvedor net, ribeirão pires, grande abc, alto tietê, programador c#" />
 
-        .glow-border {
-            position: relative;
-            background: linear-gradient(#0b0f19, #0b0f19) padding-box,
-                        linear-gradient(135deg, rgba(37, 99, 235, 0.2), rgba(6, 182, 212, 0.2)) border-box;
-            border: 1px solid transparent;
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .glow-border:hover {
-            background: linear-gradient(#0c1322, #0c1322) padding-box,
-                        linear-gradient(135deg, #2563eb, #06b6d4) border-box;
-            box-shadow: 0 10px 30px -10px rgba(6, 182, 212, 0.25);
-            transform: translateY(-4px);
-        }
-    </style>
+  <meta property="og:title" content="Nossa Jornada | DotIncBR" />
+  <meta property="og:description" content="Conheça nossa trajetória técnica, habilidades profissionais e o compromisso da DotIncBR com a engenharia de software sob medida." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://dotincbr.com.br/sobre.html" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="./styles.css" />
 </head>
+<body data-scroll-zone="hero">
+  <!-- Full-Page Vertical Transition Video Canvas (Mode C) -->
+  <div class="cinema-backdrop" aria-hidden="true">
+    <canvas
+      id="page-cinema-canvas"
+      data-manifest="./assets/sobre/media-manifest.json"
+      data-poster="./assets/sobre/poster.webp"
+      data-bg="#251F12"
+      data-desktop-pattern="./assets/sobre/frames/desktop/frame_{index}.webp"
+      data-desktop-count="207"
+      data-mobile-pattern="./assets/sobre/frames/mobile/frame_{index}.webp"
+      data-mobile-count="148"
+      data-pad="4"
+    ></canvas>
+    <div class="cinema-vignette"></div>
+  </div>
 
-<body class="bg-techDark text-slate-200 font-sans antialiased overflow-x-hidden selection:bg-techCyan/30 selection:text-white">
+  <!-- Floating Translucent Navbar -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="./index.html" class="brand" aria-label="DotIncBR — Início">
+        DOT<span class="brand-dot" aria-hidden="true">&bull;</span>INC<span class="brand-tag">BR</span>
+      </a>
 
-    <!-- Preloader Dark Tech Modern -->
-    <div id="preloader" class="fixed inset-0 z-[9999] bg-techDark flex flex-col items-center justify-center pointer-events-auto transition-all duration-700">
-        <div class="flex flex-col items-center gap-6">
-            <span class="font-outfit text-3xl font-bold tracking-tight text-white select-none">
-                DOT<span class="text-techCyan animate-pulse">•</span>INC<span class="text-xs bg-techBlue/25 border border-techBlue/50 text-techCyan px-1.5 py-0.5 rounded font-mono font-medium ml-1">BR</span>
-            </span>
-            <div class="w-48 h-1 bg-slate-900 rounded-full overflow-hidden border border-slate-800/40 relative shadow-inner">
-                <div id="preloader-bar" class="h-full w-0 bg-gradient-to-r from-techCyan via-techBlue to-indigo-500 rounded-full shadow-neon-cyan transition-all duration-300"></div>
-            </div>
-            <span class="text-[10px] font-mono text-slate-500 tracking-widest uppercase" id="preloader-status">INICIALIZANDO SISTEMA...</span>
-        </div>
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="./index.html#dores">Problemas</a>
+        <a href="./index.html#como-funciona">Como Funciona</a>
+        <a href="./portifolio.html">Portfólio</a>
+        <a href="./sobre.html" class="is-current" aria-current="page">Sobre</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="./index.html?openSdr=true" class="btn-pill btn-accent header-cta-desktop">
+          <span>Diagnóstico Grátis</span>
+          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+        <button type="button" class="mobile-toggle" id="mobile-menu-btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+      </div>
     </div>
+  </header>
 
-    <!-- Navegação Imersiva -->
-    <header class="fixed top-0 left-0 w-full z-50 bg-techDark/75 backdrop-blur-md border-b border-slate-800/40 transition duration-300">
-        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-            <a href="./index.html" class="font-outfit text-xl font-bold tracking-tight text-white flex items-center gap-1 hover:opacity-90 transition">
-                DOT<span class="text-techCyan animate-pulse">•</span>INC<span class="text-xs bg-techBlue/25 border border-techBlue/50 text-techCyan px-1.5 py-0.5 rounded font-mono font-medium ml-1">BR</span>
-            </a>
-            
-            <!-- Menu Desktop -->
-            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-400">
-                <a href="./index.html#dores" class="hover:text-white transition">Problemas</a>
-                <a href="./index.html#como-funciona" class="hover:text-white transition">Como Funciona</a>
-                <a href="./portifolio.html" class="hover:text-white transition">Portfólio</a>
-                <a href="#" class="text-white transition font-semibold">Sobre</a>
-                <a href="./index.html#contato" class="hover:text-white transition">Diagnóstico</a>
-            </nav>
-
-            <div class="hidden md:block">
-                <a href="./index.html#contato" class="bg-slate-900 border border-slate-700/80 hover:border-techCyan text-white text-sm font-semibold py-2 px-5 rounded-full transition duration-300 shadow-sm flex items-center gap-2">
-                    Falar com Desenvolvedor <i class="fa-solid fa-arrow-right text-xs text-techCyan"></i>
-                </a>
-            </div>
-
-            <!-- Botão Mobile -->
-            <button class="md:hidden text-slate-300 hover:text-white focus:outline-none" id="mobile-menu-btn" aria-label="Abrir Menu">
-                <i class="fa-solid fa-bars text-xl"></i>
-            </button>
-        </div>
-    </header>
-
-    <!-- Menu Mobile Modal -->
-    <div id="mobile-menu" class="fixed inset-0 bg-techDark/98 backdrop-blur-lg z-50 flex flex-col justify-between p-8 transform translate-x-full transition-transform duration-300 ease-in-out md:hidden">
-        <div>
-            <div class="flex items-center justify-between mb-12">
-                <span class="font-outfit text-xl font-bold tracking-tight text-white">
-                    DOT<span class="text-techCyan">•</span>INC<span class="text-xs text-techCyan/80 font-mono ml-1">BR</span>
-                </span>
-                <button class="text-slate-300 hover:text-white" id="mobile-menu-close" aria-label="Fechar Menu">
-                    <i class="fa-solid fa-xmark text-2xl"></i>
-                </button>
-            </div>
-            <nav class="flex flex-col gap-6 text-xl font-outfit font-semibold text-slate-300">
-                <a href="./index.html#dores" class="hover:text-techCyan transition py-2 border-b border-slate-800/50">Problemas</a>
-                <a href="./index.html#como-funciona" class="hover:text-techCyan transition py-2 border-b border-slate-800/50">Como Funciona</a>
-                <a href="./portifolio.html" class="hover:text-techCyan transition py-2 border-b border-slate-800/50">Portfólio</a>
-                <a href="#" class="hover:text-techCyan transition py-2 border-b border-slate-800/50 text-white font-bold">Sobre</a>
-                <a href="./index.html#contato" class="hover:text-techCyan transition py-2 border-b border-slate-800/50">Diagnóstico</a>
-            </nav>
-        </div>
-        <div class="flex flex-col gap-4">
-            <a href="https://wa.me/5511970797269?text=Ol%C3%A1%20Bruno,%20gostaria%20de%20conversar%20sobre%20um%20projeto." target="_blank" class="w-full text-center bg-emerald-500 hover:bg-white hover:text-techBlue text-white font-medium py-4 px-8 rounded-xl transition duration-300 flex items-center justify-center gap-2 text-lg">
-                <i class="fa-brands fa-whatsapp text-lg"></i> WhatsApp Direto
-            </a>
-            <a href="./index.html#contato" id="close-menu-cta" class="w-full text-center bg-techCyan hover:bg-cyan-500 text-techDark font-bold py-3 px-6 rounded-xl transition">
-                Falar com Desenvolvedor
-            </a>
-        </div>
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-label="Menu mobile" aria-hidden="true">
+    <div class="drawer-body">
+      <div class="drawer-top">
+        <span class="brand">DOT<span class="brand-dot" aria-hidden="true">&bull;</span>INC<span class="brand-tag">BR</span></span>
+        <button type="button" class="drawer-close" id="mobile-menu-close" aria-label="Fechar menu">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+      <nav class="drawer-nav" aria-label="Navegação mobile">
+        <a href="./index.html#dores">Problemas</a>
+        <a href="./index.html#como-funciona">Como Funciona</a>
+        <a href="./portifolio.html">Portfólio</a>
+        <a href="./sobre.html" class="is-current" aria-current="page">Sobre a DotInc</a>
+      </nav>
     </div>
+    <div class="drawer-ctas">
+      <a href="./index.html?openSdr=true" class="btn-pill btn-accent btn-lg">
+        <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+        <span>Diagnóstico Gratuito</span>
+      </a>
+      <a href="https://wa.me/5511970797269?text=Ol%C3%A1%20Bruno,%20gostaria%20de%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener noreferrer" class="btn-pill btn-ghost btn-lg">
+        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+        <span>WhatsApp Direto</span>
+      </a>
+    </div>
+  </div>
 
-    <!-- Hero / Apresentação -->
-    <section class="relative pt-32 pb-20 md:pt-48 md:pb-32 overflow-hidden flex items-center">
-        <div class="absolute top-1/4 left-1/4 -translate-x-1/2 -translate-y-1/2 w-[350px] h-[350px] bg-techBlue/10 rounded-full blur-[100px] pointer-events-none"></div>
-        <div class="absolute bottom-10 right-10 w-[450px] h-[450px] bg-techCyan/10 rounded-full blur-[120px] pointer-events-none"></div>
+  <main>
+    <!-- Bio Hero -->
+    <section class="page-hero page-hero-cinema" id="page-hero">
+      <div class="container">
+        <div class="bio-grid">
+          <div>
+            <span class="eyebrow">Minha Jornada Profissional</span>
+            <h1 class="page-title">Construindo soluções robustas que <em>impactam pessoas</em>.</h1>
 
-        <div class="max-w-7xl mx-auto px-6 relative z-10">
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
-                
-                <!-- Texto da Jornada -->
-                <div class="md:col-span-7">
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900 border border-slate-800 text-xs font-mono text-techCyan mb-6 uppercase tracking-wider">
-                        <i class="fa-solid fa-user-astronaut"></i> Minha Jornada Profissional
-                    </div>
-                    <h1 class="font-outfit text-4xl sm:text-5xl font-extrabold text-white mb-8 leading-tight tracking-tight">
-                        Construindo soluções robustas <br>
-                        <span class="bg-gradient-to-r from-techCyan via-techBlue to-indigo-500 bg-clip-text text-transparent">que impactam pessoas</span>.
-                    </h1>
-                    
-                    <div class="text-slate-400 space-y-6 text-sm md:text-base leading-relaxed text-justify">
-                        <p>
-                            Olá, eu sou **Bruno Yukio Mimura**, arquiteto de software e apaixonado por desenvolvimento corporativo com mais de 4 anos de experiência na criação de soluções digitais estáveis e seguras.
-                        </p>
-                        <p>
-                            Minha história na programação nasceu da inimizade profunda com processos repetitivos e improdutivos. Comecei desenvolvendo automações internas em planilhas para monitorar o faturamento de uma empresa de pneus. No entanto, um grave acidente de motocicleta interrompeu meus planos de forma abrupta por alguns anos.
-                        </p>
-                        <p>
-                            Em 2019, retornei com foco inabalável, determinado a empregar a engenharia de software para descomplicar rotinas corporativas. Essa superação despertou em mim uma escuta apurada sobre as necessidades do cliente final, fazendo-me mergulhar de cabeça no universo do ecossistema **.NET** corporativo, do qual nunca mais saí.
-                        </p>
-                        <p>
-                            Hoje, combinando soluções de back-end sólidas, arquitetura modular e bancos de dados SQL robustos, trabalho para converter fluxos complexos em softwares amigáveis, fáceis de usar e escaláveis.
-                        </p>
-                    </div>
-
-                    <div class="mt-8">
-                        <a href="./index.html#contato" class="inline-flex items-center gap-2 bg-techCyan hover:bg-cyan-400 text-techDark font-bold py-3 px-8 rounded-xl transition duration-300 text-sm">
-                            Iniciar Conversa Técnica <i class="fa-solid fa-arrow-right text-xs"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Foto do Fundador -->
-                <div class="md:col-span-5 flex justify-center">
-                    <div class="relative max-w-[340px] w-full bg-slate-900/60 border border-slate-800/80 p-6 rounded-2xl backdrop-blur shadow-2xl">
-                        <div class="absolute -top-3 -right-3 bg-techCyan text-techDark text-xs font-mono font-extrabold py-1 px-3 rounded-md uppercase">
-                            Desenvolvedor .NET
-                        </div>
-                        <div class="w-full aspect-square rounded-xl overflow-hidden border border-slate-700 bg-slate-800 mb-6 shadow-inner">
-                            <img src="./img/BrunoPerfil.jpg" alt="Bruno Yukio Mimura" class="w-full h-full object-cover">
-                        </div>
-                        <div>
-                            <h3 class="text-white font-outfit text-lg font-bold">Bruno Yukio Mimura</h3>
-                            <p class="text-xs text-slate-500 font-mono mb-4">Fundador & Desenvolvedor de Software</p>
-                            <p class="text-xs text-slate-400 leading-relaxed">
-                                Desenvolvimento de Automações, integrações de APIs seguras, Sites e Sistemas Web, banco SQL Server, n8n e soluções microcorporativas de alta performance
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
+            <div class="bio-prose">
+              <p>
+                Olá, eu sou <strong>Bruno Yukio Mimura</strong>, arquiteto de software e apaixonado por desenvolvimento corporativo com mais de 4 anos de experiência na criação de soluções digitais estáveis e seguras.
+              </p>
+              <p>
+                Minha história na programação nasceu da inimizade profunda com processos repetitivos e improdutivos. Comecei desenvolvendo automações internas em planilhas para monitorar o faturamento de uma empresa de pneus. No entanto, um grave acidente de motocicleta interrompeu meus planos de forma abrupta por alguns anos.
+              </p>
+              <p>
+                Em 2019, retornei com foco inabalável, determinado a empregar a engenharia de software para descomplicar rotinas corporativas. Essa superação despertou em mim uma escuta apurada sobre as necessidades do cliente final, fazendo-me mergulhar de cabeça no universo do ecossistema <strong>.NET</strong> corporativo, do qual nunca mais saí.
+              </p>
+              <p>
+                Hoje, combinando soluções de back-end sólidas, automações em n8n, arquitetura modular e bancos de dados SQL robustos, trabalho para converter fluxos complexos em softwares amigáveis, fáceis de usar e escaláveis.
+              </p>
             </div>
+
+            <div class="bio-actions">
+              <a href="./index.html?openSdr=true" class="btn-pill btn-accent btn-lg">
+                <span>Iniciar Conversa Técnica</span>
+                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </a>
+              <a href="./portifolio.html" class="btn-pill btn-ghost btn-lg">
+                <span>Ver Portfólio</span>
+              </a>
+            </div>
+          </div>
+
+          <aside class="founder-portrait-card">
+            <div class="portrait-frame">
+              <img src="./img/BrunoPerfil.jpg" alt="Bruno Yukio Mimura — Fundador da DotIncBR" width="340" height="340" />
+            </div>
+            <div class="portrait-meta">
+              <h2>Bruno Yukio Mimura</h2>
+              <span class="portrait-role">Fundador &amp; Desenvolvedor de Software</span>
+              <p>
+                Desenvolvimento de automações, integrações de APIs seguras, sites e sistemas web, banco SQL Server, n8n e soluções corporativas de alta performance.
+              </p>
+            </div>
+          </aside>
         </div>
+      </div>
     </section>
 
-    <!-- Seção de Habilidades -->
-    <section class="py-24 bg-slate-950/40 border-y border-slate-900/80 relative">
-        <div class="max-w-7xl mx-auto px-6 relative z-10">
-            
-            <div class="text-center max-w-2xl mx-auto mb-16">
-                <h2 class="font-outfit text-3xl md:text-4xl font-bold tracking-tight text-white mb-4">
-                    Expertise Técnica & Ferramentas
-                </h2>
-                <p class="text-slate-400">
-                    Nossa stack técnica é construída sobre tecnologias consolidadas de mercado que garantem estabilidade de longo prazo.
-                </p>
-            </div>
-
-            <!-- Grid de Habilidades -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                
-                <!-- Categoria 1 -->
-                <div class="glow-border rounded-2xl p-8 flex flex-col justify-between min-h-[300px]">
-                    <div>
-                        <div class="w-12 h-12 bg-techBlue/10 border border-techBlue/20 text-techCyan rounded-xl flex items-center justify-center mb-6 text-xl">
-                            <i class="fa-solid fa-laptop-code"></i>
-                        </div>
-                        <h3 class="font-outfit text-lg font-bold text-white mb-4">Desenvolvimento .NET</h3>
-                        <ul class="space-y-3 text-sm text-slate-400">
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-techCyan text-xs"></i> C# & .NET Core / Framework</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-techCyan text-xs"></i> ASP.NET MVC & Web API</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-techCyan text-xs"></i> Entity Framework Core</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-techCyan text-xs"></i> Blazor WASM / Server</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- Categoria 2 -->
-                <div class="glow-border rounded-2xl p-8 flex flex-col justify-between min-h-[300px]">
-                    <div>
-                        <div class="w-12 h-12 bg-techCyan/10 border border-techCyan/20 text-techCyan rounded-xl flex items-center justify-center mb-6 text-xl">
-                            <i class="fa-solid fa-database"></i>
-                        </div>
-                        <h3 class="font-outfit text-lg font-bold text-white mb-4">Banco de Dados & Cloud</h3>
-                        <ul class="space-y-3 text-sm text-slate-400">
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-techCyan text-xs"></i> SQL Server (Consultas & Otimizações)</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-techCyan text-xs"></i> MySQL</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-techCyan text-xs"></i> Microsoft Azure (Deploy e PaaS)</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-techCyan text-xs"></i> Git & GitHub (CI/CD Básico)</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- Categoria 3 -->
-                <div class="glow-border rounded-2xl p-8 flex flex-col justify-between min-h-[300px]">
-                    <div>
-                        <div class="w-12 h-12 bg-techGreen/10 border border-techGreen/20 text-techGreen rounded-xl flex items-center justify-center mb-6 text-xl">
-                            <i class="fa-solid fa-screwdriver-wrench"></i>
-                        </div>
-                        <h3 class="font-outfit text-lg font-bold text-white mb-4">Front-end & Metodologia</h3>
-                        <ul class="space-y-3 text-sm text-slate-400">
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-techGreen text-xs"></i> HTML5, CSS3, JavaScript & TypeScript</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-techGreen text-xs"></i> Tailwind CSS & Bootstrap</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-techGreen text-xs"></i> .NET MAUI (Aplicativos Móveis)</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-techGreen text-xs"></i> Metodologias Ágeis (Scrum & Kanban)</li>
-                        </ul>
-                    </div>
-                </div>
-
-            </div>
+    <!-- Expertise Técnica -->
+    <section class="section" style="border-block: 1px solid var(--line);">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">01 / Stack &amp; Ferramentas</span>
+          <h2 class="section-title">Expertise técnica <em>consolidada</em>.</h2>
+          <p class="section-desc">
+            Nossa stack é construída sobre tecnologias maduras de mercado que garantem estabilidade, manutenção limpa e longevidade.
+          </p>
         </div>
+
+        <div class="three-col-grid">
+          <article class="surface-card">
+            <div>
+              <div class="card-top">
+                <div class="card-meta">
+                  <span class="card-index">01</span>
+                  <span class="card-tag">Back-end Corporativo</span>
+                </div>
+                <div class="card-icon" aria-hidden="true"><i class="fa-solid fa-laptop-code"></i></div>
+              </div>
+              <div class="card-body" style="margin-top: 1.25rem;">
+                <h3>Desenvolvimento .NET</h3>
+                <ul class="check-list" style="margin-top: 0.9rem;">
+                  <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>C# &amp; .NET Core / Framework</span></li>
+                  <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>ASP.NET MVC &amp; Web API</span></li>
+                  <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Entity Framework Core</span></li>
+                  <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Blazor WASM / Server</span></li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <article class="surface-card">
+            <div>
+              <div class="card-top">
+                <div class="card-meta">
+                  <span class="card-index">02</span>
+                  <span class="card-tag">Dados &amp; Infraestrutura</span>
+                </div>
+                <div class="card-icon signal" aria-hidden="true"><i class="fa-solid fa-database"></i></div>
+              </div>
+              <div class="card-body" style="margin-top: 1.25rem;">
+                <h3>Banco de Dados &amp; Cloud</h3>
+                <ul class="check-list" style="margin-top: 0.9rem;">
+                  <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>SQL Server (Consultas &amp; Otimizações)</span></li>
+                  <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>MySQL &amp; Modelagem Relacional</span></li>
+                  <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Microsoft Azure (Deploy e PaaS)</span></li>
+                  <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Git &amp; GitHub (CI/CD)</span></li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <article class="surface-card">
+            <div>
+              <div class="card-top">
+                <div class="card-meta">
+                  <span class="card-index">03</span>
+                  <span class="card-tag">Interface &amp; Entrega</span>
+                </div>
+                <div class="card-icon" aria-hidden="true"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+              </div>
+              <div class="card-body" style="margin-top: 1.25rem;">
+                <h3>Front-end &amp; Metodologia</h3>
+                <ul class="check-list" style="margin-top: 0.9rem;">
+                  <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>HTML5, CSS3, JavaScript &amp; TypeScript</span></li>
+                  <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>n8n, Webhooks &amp; WhatsApp API</span></li>
+                  <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>.NET MAUI (Aplicativos Móveis)</span></li>
+                  <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Metodologias Ágeis (Scrum &amp; Kanban)</span></li>
+                </ul>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
     </section>
 
-    <!-- Seção: Linha do Tempo da Carreira (GSAP ScrollTrigger) -->
-    <section class="py-24 relative overflow-hidden">
-        <div class="max-w-5xl mx-auto px-6 relative z-10">
-            
-            <div class="text-center max-w-2xl mx-auto mb-20">
-                <div class="text-techCyan font-mono text-sm tracking-wider uppercase mb-3">MINHA TRAJETÓRIA</div>
-                <h2 class="font-outfit text-3xl md:text-4xl font-bold tracking-tight text-white mb-4">
-                    Marcos da Carreira em Desenvolvimento
-                </h2>
-                <p class="text-slate-400">
-                    A evolução constante que nos trouxe ao nível de excelência e confiabilidade técnica atual.
-                </p>
-            </div>
-
-            <!-- CONTAINER VERTICAL DA TIMELINE -->
-            <div class="relative min-h-[850px] md:min-h-[1050px]" id="timeline-section">
-                
-                <!-- SVG de Linha Guia -->
-                <div class="absolute top-0 h-full pointer-events-none w-12 left-6 md:left-0 md:w-full">
-                    <svg class="w-full h-full" viewBox="0 0 100 1000" preserveAspectRatio="none" fill="none">
-                        <path id="svg-line-bg" d="M 50 0 L 50 1000" stroke="rgba(37, 99, 235, 0.15)" stroke-width="4" stroke-linecap="round" vector-effect="non-scaling-stroke" />
-                        <path id="svg-line-active" d="M 50 0 L 50 1000" stroke="url(#active-gradient)" stroke-width="5" stroke-linecap="round" vector-effect="non-scaling-stroke" />
-                        
-                        <defs>
-                            <linearGradient id="active-gradient" x1="0%" y1="0%" x2="0%" y2="100%">
-                                <stop offset="0%" stop-color="#06b6d4" />
-                                <stop offset="50%" stop-color="#2563eb" />
-                                <stop offset="100%" stop-color="#10b981" />
-                            </linearGradient>
-                        </defs>
-                    </svg>
-                </div>
-
-                <!-- Marco 1: 2018-2019 -->
-                <div class="timeline-step relative grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 pt-10 pb-20 md:pb-28">
-                    <div class="pl-16 md:pl-0 md:text-right flex flex-col justify-center items-start md:items-end">
-                        <div class="inline-flex items-center gap-2 bg-slate-900 border border-slate-800 px-3 py-1 rounded-full text-xs font-mono text-techCyan mb-3">
-                            <span>2018 - 2019</span>
-                        </div>
-                        <h4 class="font-outfit text-xl font-bold text-white mb-2">Início na Carreira</h4>
-                        <p class="text-slate-400 text-sm max-w-sm md:ml-auto">
-                            Primeiros passos no desenvolvimento prático. Estudo aprofundado de algoritmos e SQL Server, implementando sistemas desktop corporativos robustos baseados em Windows Forms.
-                        </p>
-                    </div>
-                    <div class="absolute left-6 md:left-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-techDark border-4 border-slate-850 flex items-center justify-center z-20 transition-all duration-300 timeline-dot">
-                        <div class="w-3 h-3 rounded-full bg-slate-700 dot-inner transition-colors duration-300"></div>
-                    </div>
-                    <div class="hidden md:block"></div>
-                </div>
-
-                <!-- Marco 2: 2019-2020 -->
-                <div class="timeline-step relative grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 pb-20 md:pb-28">
-                    <div class="hidden md:block"></div>
-                    <div class="absolute left-6 md:left-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-techDark border-4 border-slate-850 flex items-center justify-center z-20 transition-all duration-300 timeline-dot">
-                        <div class="w-3 h-3 rounded-full bg-slate-700 dot-inner transition-colors duration-300"></div>
-                    </div>
-                    <div class="pl-16 md:pl-0 flex flex-col justify-center items-start">
-                        <div class="inline-flex items-center gap-2 bg-slate-900 border border-slate-800 px-3 py-1 rounded-full text-xs font-mono text-techCyan mb-3">
-                            <span>2019 - 2020</span>
-                        </div>
-                        <h4 class="font-outfit text-xl font-bold text-white mb-2">Especialização em WinForms</h4>
-                        <p class="text-slate-400 text-sm max-w-sm">
-                            Maturidade no desenvolvimento desktop. Projetos com integrações bancárias diretas, modelagem de banco de dados SQL estruturada e desenvolvimento em camadas sólidas de C#.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Marco 3: 2020-2021 -->
-                <div class="timeline-step relative grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 pb-20 md:pb-28">
-                    <div class="pl-16 md:pl-0 md:text-right flex flex-col justify-center items-start md:items-end">
-                        <div class="inline-flex items-center gap-2 bg-slate-900 border border-slate-800 px-3 py-1 rounded-full text-xs font-mono text-techCyan mb-3">
-                            <span>2020 - 2021</span>
-                        </div>
-                        <h4 class="font-outfit text-xl font-bold text-white mb-2">Estruturação Web</h4>
-                        <p class="text-slate-400 text-sm max-w-sm md:ml-auto">
-                            Primeiros contatos e aprofundamento na arquitetura cliente-servidor. Desenvolvimento de WebServices assíncronos e consumo de APIs REST no modelo C# assíncrono.
-                        </p>
-                    </div>
-                    <div class="absolute left-6 md:left-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-techDark border-4 border-slate-850 flex items-center justify-center z-20 transition-all duration-300 timeline-dot">
-                        <div class="w-3 h-3 rounded-full bg-slate-700 dot-inner transition-colors duration-300"></div>
-                    </div>
-                    <div class="hidden md:block"></div>
-                </div>
-
-                <!-- Marco 4: 2021-2022 -->
-                <div class="timeline-step relative grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 pb-20 md:pb-28">
-                    <div class="hidden md:block"></div>
-                    <div class="absolute left-6 md:left-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-techDark border-4 border-slate-850 flex items-center justify-center z-20 transition-all duration-300 timeline-dot">
-                        <div class="w-3 h-3 rounded-full bg-slate-700 dot-inner transition-colors duration-300"></div>
-                    </div>
-                    <div class="pl-16 md:pl-0 flex flex-col justify-center items-start">
-                        <div class="inline-flex items-center gap-2 bg-slate-900 border border-slate-800 px-3 py-1 rounded-full text-xs font-mono text-techCyan mb-3">
-                            <span>2021 - 2022</span>
-                        </div>
-                        <h4 class="font-outfit text-xl font-bold text-white mb-2">Aprofundamento Web</h4>
-                        <p class="text-slate-400 text-sm max-w-sm">
-                            Entrada definitiva no ecossistema Web. Estudo de arquitetura modular, padrões de projeto corporativos (Repository, CQRS), injeção de dependência nativa do .NET e desenvolvimento ASP.NET Core APIs.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Marco 5: 2022-2023 -->
-                <div class="timeline-step relative grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 pb-10">
-                    <div class="pl-16 md:pl-0 md:text-right flex flex-col justify-center items-start md:items-end">
-                        <div class="inline-flex items-center gap-2 bg-slate-900 border border-slate-800 px-3 py-1 rounded-full text-xs font-mono text-techCyan mb-3">
-                            <span>2022 - 2023</span>
-                        </div>
-                        <h4 class="font-outfit text-xl font-bold text-white mb-2">.NET MAUI & Mobile</h4>
-                        <p class="text-slate-400 text-sm max-w-sm md:ml-auto">
-                            Ampliação de fronteiras para soluções móveis nativas multiplataforma utilizando o .NET MAUI. Geração e deploy de aplicativos corporativos escaláveis e estáveis para Android.
-                        </p>
-                    </div>
-                    <div class="absolute left-6 md:left-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-techDark border-4 border-slate-850 flex items-center justify-center z-20 transition-all duration-300 timeline-dot">
-                        <div class="w-3 h-3 rounded-full bg-slate-700 dot-inner transition-colors duration-300"></div>
-                    </div>
-                    <div class="hidden md:block"></div>
-                </div>
-
-            </div>
-
+    <!-- Career Timeline -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head" style="margin-inline: auto; text-align: center;">
+          <span class="eyebrow">02 / Minha Trajetória</span>
+          <h2 class="section-title">Marcos da carreira em <em>desenvolvimento</em>.</h2>
+          <p class="section-desc" style="margin-inline: auto;">
+            A evolução constante que nos trouxe ao nível de confiabilidade técnica e entrega atual.
+          </p>
         </div>
+
+        <div class="career-timeline" id="career-timeline">
+          <div class="career-rail" aria-hidden="true">
+            <div class="career-rail-fill" id="career-rail-fill"></div>
+          </div>
+
+          <article class="career-item is-lit">
+            <span class="career-dot" aria-hidden="true"></span>
+            <span class="career-year">2018 &mdash; 2019</span>
+            <h3>Início na Carreira</h3>
+            <p>
+              Primeiros passos no desenvolvimento prático. Estudo aprofundado de algoritmos e SQL Server, implementando sistemas desktop corporativos robustos baseados em Windows Forms.
+            </p>
+          </article>
+
+          <article class="career-item">
+            <span class="career-dot" aria-hidden="true"></span>
+            <span class="career-year">2019 &mdash; 2020</span>
+            <h3>Especialização em WinForms</h3>
+            <p>
+              Maturidade no desenvolvimento desktop. Projetos com integrações bancárias diretas, modelagem de banco de dados SQL estruturada e desenvolvimento em camadas sólidas de C#.
+            </p>
+          </article>
+
+          <article class="career-item">
+            <span class="career-dot" aria-hidden="true"></span>
+            <span class="career-year">2020 &mdash; 2021</span>
+            <h3>Estruturação Web</h3>
+            <p>
+              Primeiros contatos e aprofundamento na arquitetura cliente-servidor. Desenvolvimento de WebServices assíncronos e consumo de APIs REST no modelo C# assíncrono.
+            </p>
+          </article>
+
+          <article class="career-item">
+            <span class="career-dot" aria-hidden="true"></span>
+            <span class="career-year">2021 &mdash; 2022</span>
+            <h3>Aprofundamento Web</h3>
+            <p>
+              Entrada definitiva no ecossistema Web. Estudo de arquitetura modular, padrões de projeto corporativos (Repository, CQRS), injeção de dependência nativa do .NET e desenvolvimento de ASP.NET Core APIs.
+            </p>
+          </article>
+
+          <article class="career-item">
+            <span class="career-dot" aria-hidden="true"></span>
+            <span class="career-year">2022 &mdash; 2023</span>
+            <h3>.NET MAUI &amp; Mobile</h3>
+            <p>
+              Ampliação de fronteiras para soluções móveis nativas multiplataforma utilizando .NET MAUI. Geração e deploy de aplicativos corporativos escaláveis e estáveis para Android.
+            </p>
+          </article>
+        </div>
+      </div>
     </section>
+  </main>
 
-    <!-- Rodapé -->
-    <footer class="border-t border-slate-900 py-16 text-slate-500 text-sm"
-        style="background:#071739;position:relative;z-index:2;">
-        <div class="max-w-7xl mx-auto px-6">
-
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
-
-                <div class="md:col-span-1">
-                    <span class="font-outfit text-lg font-bold tracking-tight text-white block mb-4">
-                        DOT<span class="text-techCyan">•</span>INC<span
-                            class="text-xs text-techCyan/80 font-mono ml-1">BR</span>
-                    </span>
-                    <p class="text-xs text-slate-400 leading-relaxed mb-6">
-                        Desenvolvimento de software e automação de sistemas focada em otimização de processos,
-                        resultanto em mais tempo e faturamento, atuando
-                        de forma próxima nas regiões do ABC Paulista, Ribeirão Pires.
-                    </p>
-                    <div class="flex items-center gap-3">
-                        <a href="https://www.instagram.com/dotincbr" target="_blank"
-                            class="w-8 h-8 rounded-full bg-slate-900 border border-slate-800 flex items-center justify-center hover:text-white hover:border-slate-700 transition"
-                            aria-label="Instagram">
-                            <i class="fa-brands fa-instagram text-xs"></i>
-                        </a>
-                        <a href="https://www.linkedin.com/company/dotincbr" target="_blank"
-                            class="w-8 h-8 rounded-full bg-slate-900 border border-slate-800 flex items-center justify-center hover:text-white hover:border-slate-700 transition"
-                            aria-label="LinkedIn">
-                            <i class="fa-brands fa-linkedin-in text-xs"></i>
-                        </a>
-                        <a href="https://github.com/Brun0DevMimura" target="_blank"
-                            class="w-8 h-8 rounded-full bg-slate-900 border border-slate-800 flex items-center justify-center hover:text-white hover:border-slate-700 transition"
-                            aria-label="GitHub">
-                            <i class="fa-brands fa-github text-xs"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <div class="md:col-span-1">
-                    <h5 class="text-white font-semibold text-xs tracking-wider uppercase mb-4">Área de Atuação</h5>
-                    <ul class="space-y-2 text-xs text-slate-400">
-                        <li>Automação Software</li>
-                        <li>Sistemas Web e CRM</li>
-                        <li>Integração de Sistemas e APIs</li>
-                        <li>Desenvolvimento de Software</li>
-                        <li>WhatsApp Automation</li>
-                    </ul>
-                </div>
-
-                <div class="md:col-span-1">
-                    <h5 class="text-white font-semibold text-xs tracking-wider uppercase mb-4">Navegação</h5>
-                    <ul class="space-y-2 text-xs text-slate-400">
-                        <li><a href="./index.html#dores" class="hover:text-white transition">Dores que Eliminamos</a></li>
-                        <li><a href="./index.html#como-funciona" class="hover:text-white transition">Fluxo de Trabalho</a></li>
-                        <li><a href="./portifolio.html" class="hover:text-white transition">Nosso Portfólio</a></li>
-                        <li><a href="#" class="hover:text-white transition font-semibold text-white">Sobre a DotInc</a></li>
-                        <li><a href="./index.html#contato" class="hover:text-white transition">Diagnóstico Grátis</a></li>
-                    </ul>
-                </div>
-
-                <div class="md:col-span-1">
-                    <h5 class="text-white font-semibold text-xs tracking-wider uppercase mb-4">Contato Técnico</h5>
-                    <ul class="space-y-3 text-xs text-slate-400">
-                        <li class="flex items-center gap-2">
-                            <i class="fa-solid fa-envelope text-techCyan"></i>
-                            <span>dot.inc.care@gmail.com</span>
-                        </li>
-                        <li class="flex items-center gap-2">
-                            <i class="fa-solid fa-phone text-techCyan"></i>
-                            <span>(11) 97079-7269</span>
-                        </li>
-                        <li class="flex items-center gap-2">
-                            <i class="fa-solid fa-location-dot text-techCyan"></i>
-                            <span>Ribeirão Pires, SP - Brasil</span>
-                        </li>
-                        <li class="pt-2">
-                            <a href="./cartao.html"
-                                class="inline-flex items-center gap-2 bg-slate-900/60 hover:bg-slate-900 border border-slate-800 hover:border-techBlue text-white text-xs font-semibold py-2 px-4 rounded-xl transition duration-300 shadow-sm group">
-                                <i
-                                    class="fa-solid fa-address-card text-techBlue group-hover:scale-110 transition-transform"></i>
-                                Cartão de Visitas Digital
-                            </a>
-                        </li>
-                    </ul>
-                </div>
-
-            </div>
-
-            <div
-                class="pt-8 border-t border-slate-900 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-600">
-                <p>&copy; 2026 DotIncBR. Todos os direitos reservados. Ribeirão Pires, Mauá, Suzano, Grande ABC, Alto
-                    Tietê.</p>
-                <div class="flex items-center gap-4">
-                    <a href="/politica-de-privacidade" class="hover:text-slate-400 transition">Política de
-                        Privacidade</a>
-                    <span>|</span>
-                    <a href="/termos-de-uso" class="hover:text-slate-400 transition">Termos de Uso</a>
-                </div>
-            </div>
-
+  <!-- Unified Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <span class="brand">DOT<span class="brand-dot" aria-hidden="true">&bull;</span>INC<span class="brand-tag">BR</span></span>
+          <p class="footer-about">
+            Desenvolvimento de software, automação inteligente e sites cinematográficos focados em gerar tempo e faturamento para empresas do ABC Paulista e Ribeirão Pires.
+          </p>
+          <div class="social-row">
+            <a href="https://www.instagram.com/dotincbr" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram">
+              <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+            </a>
+            <a href="https://www.linkedin.com/company/dotincbr" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="LinkedIn">
+              <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+            </a>
+            <a href="https://github.com/Brun0DevMimura" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="GitHub">
+              <i class="fa-brands fa-github" aria-hidden="true"></i>
+            </a>
+          </div>
         </div>
-    </footer>
 
-    <!-- Botão Flutuante do WhatsApp -->
-    <a href="https://wa.me/5511970797269?text=Ol%C3%A1%20Bruno,%20gostaria%20de%20conversar%20sobre%20um%20projeto."
-        class="fixed bottom-6 right-6 w-14 h-14 bg-emerald-500 hover:bg-white hover:text-techBlue text-white rounded-full flex items-center justify-center text-2xl shadow-neon-green hover:scale-105 transition duration-300 z-40 group"
-        target="_blank" aria-label="WhatsApp Corporativo">
-        <i class="fa-brands fa-whatsapp"></i>
-        <span class="absolute right-16 bg-slate-900 border border-slate-800 text-xs font-medium text-slate-200 py-1.5 px-3 rounded-lg shadow-md whitespace-nowrap opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition duration-300 pointer-events-none">
-            Fale conosco no WhatsApp!
-        </span>
-    </a>
+        <div class="footer-col">
+          <h5>Soluções</h5>
+          <ul>
+            <li>Automação de Processos (n8n)</li>
+            <li>WhatsApp Automation &amp; IA</li>
+            <li>Sistemas Web &amp; CRM</li>
+            <li>Integrações &amp; APIs</li>
+            <li>Sites Cinematográficos</li>
+          </ul>
+        </div>
 
-    <!-- Scripts de Animação e Interação -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+        <div class="footer-col">
+          <h5>Navegação</h5>
+          <ul>
+            <li><a href="./index.html">Página Inicial</a></li>
+            <li><a href="./portifolio.html">Nosso Portfólio</a></li>
+            <li><a href="./sobre.html">Sobre a DotInc</a></li>
+            <li><a href="./dotnet.html">Divisão .NET</a></li>
+            <li><a href="./cartao.html">Cartão de Visitas Digital</a></li>
+          </ul>
+        </div>
 
-    <script>
-        gsap.registerPlugin(ScrollTrigger);
+        <div class="footer-col">
+          <h5>Contato Técnico</h5>
+          <ul class="contact-list">
+            <li><i class="fa-solid fa-envelope" aria-hidden="true"></i><span>dot.inc.care@gmail.com</span></li>
+            <li><i class="fa-solid fa-phone" aria-hidden="true"></i><span>(11) 97079-7269</span></li>
+            <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>Ribeirão Pires, SP - Brasil</span></li>
+          </ul>
+        </div>
+      </div>
 
-        document.addEventListener('DOMContentLoaded', () => {
-            
-            // Menu Mobile
-            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-            const mobileMenuClose = document.getElementById('mobile-menu-close');
-            const mobileMenu = document.getElementById('mobile-menu');
-            const closeMenuCta = document.getElementById('close-menu-cta');
-            const mobileLinks = mobileMenu.querySelectorAll('nav a');
+      <div class="footer-bottom">
+        <span>&copy; 2026 DotIncBR. Todos os direitos reservados &middot; Código &amp; Café com propósito.</span>
+        <span>Ribeirão Pires &middot; Grande ABC &middot; Alto Tietê</span>
+      </div>
+    </div>
+  </footer>
 
-            const openMenu = () => {
-                mobileMenu.classList.remove('translate-x-full');
-                document.body.classList.add('overflow-hidden');
-            };
+  <!-- Floating WhatsApp Pill -->
+  <a
+    href="https://wa.me/5511970797269?text=Ol%C3%A1%20Bruno,%20gostaria%20de%20conversar%20sobre%20um%20projeto."
+    target="_blank"
+    rel="noopener noreferrer"
+    class="wa-float is-visible"
+    aria-label="Falar com Bruno pelo WhatsApp"
+  >
+    <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+    <span>Falar com Bruno</span>
+  </a>
 
-            const closeMenu = () => {
-                mobileMenu.classList.add('translate-x-full');
-                document.body.classList.remove('overflow-hidden');
-            };
-
-            mobileMenuBtn.addEventListener('click', openMenu);
-            mobileMenuClose.addEventListener('click', closeMenu);
-            closeMenuCta.addEventListener('click', closeMenu);
-            mobileLinks.forEach(link => link.addEventListener('click', closeMenu));
-
-            // Animação da Timeline SVG
-            const path = document.querySelector('#svg-line-active');
-            const pathLength = path.getTotalLength();
-
-            gsap.set(path, {
-                strokeDasharray: pathLength,
-                strokeDashoffset: pathLength
-            });
-
-            gsap.to(path, {
-                strokeDashoffset: 0,
-                ease: 'none',
-                scrollTrigger: {
-                    trigger: '#timeline-section',
-                    start: 'top 30%',
-                    end: 'bottom 70%',
-                    scrub: 0.8
-                }
-            });
-
-            // Animação dos marcos e pontos
-            const steps = document.querySelectorAll('.timeline-step');
-            
-            steps.forEach((step) => {
-                const dot = step.querySelector('.timeline-dot');
-                const dotInner = dot.querySelector('.dot-inner');
-                const content = step.querySelector('div:not(.absolute)');
-                
-                // Transição suave de entrada
-                gsap.fromTo(content, 
-                    { opacity: 0, y: 25 },
-                    { 
-                        opacity: 1, 
-                        y: 0, 
-                        duration: 0.8,
-                        ease: 'power2.out',
-                        scrollTrigger: {
-                            trigger: step,
-                            start: 'top 80%',
-                            toggleActions: 'play none none none'
-                        }
-                    }
-                );
-
-                // Acender dot ao cruzar
-                ScrollTrigger.create({
-                    trigger: step,
-                    start: 'top 50%',
-                    onEnter: () => {
-                        dot.classList.add('border-techCyan', 'scale-110');
-                        dot.classList.remove('border-slate-850');
-                        dotInner.classList.add('bg-techCyan');
-                        dotInner.classList.remove('bg-slate-700');
-                        gsap.to(dot, { boxShadow: '0 0 15px rgba(6, 182, 212, 0.6)', duration: 0.3 });
-                    },
-                    onLeaveBack: () => {
-                        dot.classList.remove('border-techCyan', 'scale-110');
-                        dot.classList.add('border-slate-850');
-                        dotInner.classList.remove('bg-techCyan');
-                        dotInner.classList.add('bg-slate-700');
-                        gsap.to(dot, { boxShadow: 'none', duration: 0.3 });
-                    }
-                });
-            });
-
-            window.addEventListener('resize', () => {
-                ScrollTrigger.refresh();
-            });
-
-            // Lógica do Preloader B2B
-            const preloader = document.getElementById('preloader');
-            const preloaderBar = document.getElementById('preloader-bar');
-            const preloaderStatus = document.getElementById('preloader-status');
-
-            let progress = 0;
-            const progressInterval = setInterval(() => {
-                if (progress < 85) {
-                    progress += Math.random() * 15;
-                    if (progress > 85) progress = 85;
-                    preloaderBar.style.width = `${progress}%`;
-                    if (progress > 40 && progress < 70) {
-                        preloaderStatus.textContent = "CARREGANDO MÓDULOS...";
-                    } else if (progress >= 70) {
-                        preloaderStatus.textContent = "CONECTANDO APIS...";
-                    }
-                }
-            }, 100);
-
-            const finishLoading = () => {
-                clearInterval(progressInterval);
-                preloaderBar.style.width = '100%';
-                preloaderStatus.textContent = "SISTEMA PRONTO";
-                
-                setTimeout(() => {
-                    gsap.to(preloader, {
-                        opacity: 0,
-                        y: -40,
-                        duration: 0.6,
-                        ease: "power2.inOut",
-                        onComplete: () => {
-                            preloader.style.display = 'none';
-                            preloader.style.pointerEvents = 'none';
-                        }
-                    });
-                }, 300);
-            };
-
-            window.addEventListener('load', finishLoading);
-
-            // Fallback de segurança (2.5s)
-            setTimeout(() => {
-                if (preloader && preloader.style.display !== 'none') {
-                    finishLoading();
-                }
-            }, 2500);
-
-        });
-    </script>
+  <script src="./pages.js" defer></script>
 </body>
-
 </html>

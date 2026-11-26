@@ -1,0 +1,15 @@
+﻿{
+    "mode":  "frames",
+    "poster":  "./assets/sobre/poster.webp",
+    "bgColor":  "#251F12",
+    "desktop":  {
+                    "pad":  4,
+                    "pathPattern":  "./assets/sobre/frames/desktop/frame_{index}.webp",
+                    "count":  207
+                },
+    "mobile":  {
+                   "pad":  4,
+                   "pathPattern":  "./assets/sobre/frames/mobile/frame_{index}.webp",
+                   "count":  148
+               }
+}

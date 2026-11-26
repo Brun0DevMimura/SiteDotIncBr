@@ -1,0 +1,3 @@
+# Heavy source videos (only optimized WebP frames in assets/ are deployed)
+raw/*.mp4
+fonte.html
