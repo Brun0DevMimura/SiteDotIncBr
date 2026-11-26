@@ -46,15 +46,25 @@
   let currentProgress = 0;
   let targetProgress = 0;
   let lastDrawnIdx = -1;
+  let lastViewportW = 0;
+  let lastViewportH = 0;
   let activeAct = 0;
   let rafId = null;
   let lenis = null;
 
-  function resizeCanvas() {
+  function resizeCanvas(force = false) {
     if (!canvas || !ctx) return;
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    // Ignore mobile URL-bar height micro-resizes during scroll to prevent canvas flicker
+    if (!force && lastViewportW && Math.abs(vw - lastViewportW) <= 1 && Math.abs(vh - lastViewportH) < 150) {
+      return;
+    }
+    lastViewportW = vw;
+    lastViewportH = vh;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.floor(window.innerWidth * dpr);
-    canvas.height = Math.floor(window.innerHeight * dpr);
+    canvas.width = Math.floor(vw * dpr);
+    canvas.height = Math.floor(vh * dpr);
     lastDrawnIdx = -1;
     renderFrame(currentProgress, true);
   }
@@ -92,11 +102,13 @@
     const iw = img.naturalWidth;
     const ih = img.naturalHeight;
 
-    // Cover viewport cleanly without distortion
+    // In portrait mobile, shift focal point right (0.64) where coffee cup, wires, fibers & studio lamp live
+    const isPortrait = ch > cw;
     const scale = Math.max(cw / iw, ch / ih);
     const dw = iw * scale;
     const dh = ih * scale;
-    const dx = (cw - dw) * 0.5;
+    const focalX = isPortrait ? 0.64 : 0.5;
+    const dx = (cw - dw) * focalX;
     const dy = (ch - dh) * 0.5;
 
     ctx.drawImage(img, dx, dy, dw, dh);
@@ -592,8 +604,9 @@
     openSdrModal();
   }
 
-  window.addEventListener('resize', resizeCanvas);
-  resizeCanvas();
+  window.addEventListener('resize', () => resizeCanvas(false));
+  window.addEventListener('orientationchange', () => setTimeout(() => resizeCanvas(true), 120));
+  resizeCanvas(true);
   initFrames();
   initScrollAndAnimations();
 })();

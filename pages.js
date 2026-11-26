@@ -34,6 +34,8 @@
     let currentProgress = 0;
     let targetProgress = 0;
     let lastDrawnIdx = -1;
+    let lastViewportW = 0;
+    let lastViewportH = 0;
     let rafId = null;
 
     const buildUrls = (set) => {
@@ -83,10 +85,12 @@
 
       const cw = pageCanvas.width;
       const ch = pageCanvas.height;
+      const isPortrait = ch > cw;
       const scale = Math.max(cw / img.naturalWidth, ch / img.naturalHeight);
       const dw = img.naturalWidth * scale;
       const dh = img.naturalHeight * scale;
-      pCtx.drawImage(img, (cw - dw) * 0.5, (ch - dh) * 0.5, dw, dh);
+      const focalX = isPortrait ? 0.64 : 0.5;
+      pCtx.drawImage(img, (cw - dw) * focalX, (ch - dh) * 0.5, dw, dh);
       lastDrawnIdx = idx;
     };
 
@@ -123,10 +127,17 @@
       document.body.dataset.scrollZone = pastHero ? 'sections' : 'hero';
     };
 
-    const resize = () => {
+    const resize = (force = false) => {
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      if (!force && lastViewportW && Math.abs(vw - lastViewportW) <= 1 && Math.abs(vh - lastViewportH) < 150) {
+        return;
+      }
+      lastViewportW = vw;
+      lastViewportH = vh;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      pageCanvas.width = Math.floor(window.innerWidth * dpr);
-      pageCanvas.height = Math.floor(window.innerHeight * dpr);
+      pageCanvas.width = Math.floor(vw * dpr);
+      pageCanvas.height = Math.floor(vh * dpr);
       lastDrawnIdx = -1;
       renderFrame(currentProgress, true);
     };
@@ -188,9 +199,10 @@
       }
     };
 
-    window.addEventListener('resize', resize);
+    window.addEventListener('resize', () => resize(false));
+    window.addEventListener('orientationchange', () => setTimeout(() => resize(true), 120));
     window.addEventListener('scroll', syncScroll, { passive: true });
-    resize();
+    resize(true);
     syncScroll();
     initPageFrames();
   }
