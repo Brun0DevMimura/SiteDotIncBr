@@ -102,12 +102,13 @@
     const iw = img.naturalWidth;
     const ih = img.naturalHeight;
 
-    // In portrait mobile, shift focal point right (0.64) where coffee cup, wires, fibers & studio lamp live
-    const isPortrait = ch > cw;
+    // Portrait mobile frames are native 540x960 (center at 0.5); landscape poster in portrait shifts focal right (0.64)
+    const isPortraitViewport = ch > cw;
+    const isLandscapeImg = iw > ih;
     const scale = Math.max(cw / iw, ch / ih);
     const dw = iw * scale;
     const dh = ih * scale;
-    const focalX = isPortrait ? 0.64 : 0.5;
+    const focalX = isPortraitViewport && isLandscapeImg ? 0.64 : 0.5;
     const dx = (cw - dw) * focalX;
     const dy = (ch - dh) * 0.5;
 

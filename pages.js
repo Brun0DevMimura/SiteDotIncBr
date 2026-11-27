@@ -85,11 +85,12 @@
 
       const cw = pageCanvas.width;
       const ch = pageCanvas.height;
-      const isPortrait = ch > cw;
+      const isPortraitViewport = ch > cw;
+      const isLandscapeImg = img.naturalWidth > img.naturalHeight;
       const scale = Math.max(cw / img.naturalWidth, ch / img.naturalHeight);
       const dw = img.naturalWidth * scale;
       const dh = img.naturalHeight * scale;
-      const focalX = isPortrait ? 0.64 : 0.5;
+      const focalX = isPortraitViewport && isLandscapeImg ? 0.64 : 0.5;
       pCtx.drawImage(img, (cw - dw) * focalX, (ch - dh) * 0.5, dw, dh);
       lastDrawnIdx = idx;
     };
